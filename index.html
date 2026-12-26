@@ -950,7 +950,7 @@ function save(){}
 function start(d){if(d&&d.v===5){Object.assign(H,d.h);Object.assign(M,d.m);Object.assign(CK,d.ck);RULE=d.rule<RULES.length?d.rule:RULES.length-1;cur=d.cur||0}
   const h=/^#p(\d)(?:-(\d))?$/.exec(location.hash);if(h&&+h[1]<PG.length)cur=+h[1];clamp();lastK=kindAt(H.b)+H.mode+!!loss().post;
   document.documentElement.classList.add('js');const x=$('#static');x&&x.remove();
-  PG.forEach((_,n)=>{const s=document.createElement('div');s.className='slot';s.dataset.page=n;strip.append(s);slot[n]=s;paint(n)});rest();book();initGame();save();if(cur===2&&h?.[2]==='4'){h[2]='3';requestAnimationFrame(()=>openBox('profit'))}if(h?.[2])requestAnimationFrame(()=>slot[cur].querySelector('[data-jump="s'+cur+'-'+h[2]+'"]')?.click())}
+  strip.textContent='';PG.forEach((_,n)=>{const s=document.createElement('div');s.className='slot';s.dataset.page=n;strip.append(s);slot[n]=s;paint(n)});rest();book();initGame();save();if(cur===2&&h?.[2]==='4'){h[2]='3';requestAnimationFrame(()=>openBox('profit'))}if(h?.[2])requestAnimationFrame(()=>slot[cur].querySelector('[data-jump="s'+cur+'-'+h[2]+'"]')?.click())}
 addEventListener('hashchange',()=>{const h=/^#p(\d)(?:-(\d))?$/.exec(location.hash);if(!h||+h[1]>=PG.length)return;go(+h[1],true);if(h[2])requestAnimationFrame(()=>slot[cur].querySelector('[data-jump="s'+cur+'-'+h[2]+'"]')?.click())});
 start();
 
